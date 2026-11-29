@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#160e17">
+  <title>Love & Beyond</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="ageGate" class="age-gate">
+    <div class="age-card">
+      <div class="brand-mark">L<span>&</span>B</div>
+      <p class="eyebrow" data-i18n="gateEyebrow">A PRIVATE STORY & COMMUNITY SPACE</p>
+      <h1>Love <em>&</em> Beyond</h1>
+      <p class="muted" data-i18n="gateIntro">A place for stories, identity, imagination and meaningful connection.</p>
+      <div class="notice"><strong data-i18n="adultOnly">Adults only (18+)</strong><br><span data-i18n="gateNotice">By entering, you confirm that you are at least 18 years old and agree to follow the community rules.</span></div>
+      <button class="primary wide" id="enterBtn" data-i18n="enter">I am 18 or older — Enter</button>
+      <button class="text-button" id="leaveBtn" data-i18n="under18">I am under 18</button>
+      <small class="muted" data-i18n="gateDisclaimer">This confirmation is a starter-project gate, not legally robust age verification.</small>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="#" data-page="home"><span class="brand-icon">L<span>&</span>B</span><span>Love <em>&</em> Beyond</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
+    <nav id="mainNav">
+      <a href="#" data-page="home" class="active" data-i18n="navHome">Home</a>
+      <a href="#" data-page="stories" data-i18n="navStories">Stories</a>
+      <a href="#" data-page="community" data-i18n="navCommunity">Community</a>
+      <a href="#" data-page="about" data-i18n="navAbout">About</a>
+    </nav>
+    <div class="header-actions">
+      <label class="language-control"><span class="sr-only" data-i18n="language">Language</span><select id="languageSelect" aria-label="Choose language"><option value="en">English</option><option value="hi">हिंदी</option></select></label>
+      <button class="outline small" data-page="admin" data-i18n="navAdmin">Admin</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page active" id="home">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow" data-i18n="heroEyebrow">STORIES • IDENTITY • CONNECTION</p>
+          <h1 data-i18n="heroTitle">Every story has<br><em>another side.</em></h1>
+          <p class="hero-text" data-i18n="heroText">Discover thoughtful fiction, celebrate diverse identities and find a community built on respect, privacy and consent.</p>
+          <div class="hero-actions">
+            <button class="primary" data-page="stories"><span data-i18n="exploreStories">Explore stories</span> <span>→</span></button>
+            <button class="secondary" data-page="community" data-i18n="visitCommunity">Visit community</button>
+          </div>
+          <p class="tiny-note" data-i18n="heroNote">18+ community concept · Respect · Consent · Inclusion</p>
+        </div>
+        <div class="hero-art" aria-label="Decorative abstract rose illustration">
+          <div class="orb orb-one"></div><div class="orb orb-two"></div>
+          <div class="rose">✿</div><div class="art-caption" data-i18n="artCaption">BE YOURSELF<br><span>WITHOUT JUDGMENT</span></div>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="section-heading"><div><p class="eyebrow" data-i18n="findCorner">FIND YOUR CORNER</p><h2 data-i18n="exploreCategories">Explore categories</h2></div><button class="text-link" data-page="stories"><span data-i18n="allStories">All stories</span> →</button></div>
+        <div class="category-grid" id="categoryGrid"></div>
+      </section>
+
+      <section class="section featured">
+        <div class="section-heading"><div><p class="eyebrow" data-i18n="fromLibrary">FROM THE LIBRARY</p><h2 data-i18n="startWithStories">Stories to begin with</h2></div><span class="pill" data-i18n="adminCurated">Admin curated</span></div>
+        <div class="story-grid" id="homeStories"></div>
+      </section>
+
+      <section class="community-banner">
+        <div><p class="eyebrow" data-i18n="connectionEyebrow">A KINDER KIND OF CONNECTION</p><h2 data-i18n="findPeople">Find people who understand.</h2><p data-i18n="connectionText">Join interest-based conversations with clear boundaries, privacy controls and community moderation.</p></div>
+        <button class="primary" data-page="community"><span data-i18n="exploreCommunity">Explore community</span> →</button>
+      </section>
+    </section>
+
+    <section class="page" id="stories">
+      <div class="page-heading"><p class="eyebrow" data-i18n="libraryEyebrow">THE LIBRARY</p><h1 data-i18n="storiesHeading">Stories <em>for every side of you.</em></h1><p data-i18n="storiesIntro">Browse the library. Stories are selected and published by the site administrator.</p></div>
+      <div class="toolbar">
+        <input id="storySearch" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Search stories or themes…" aria-label="Search stories">
+        <select id="categoryFilter" aria-label="Filter by category"></select>
+      </div>
+      <div class="story-grid" id="allStories"></div>
+    </section>
+
+    <section class="page" id="storyDetail">
+      <button class="text-link back-link" data-page="stories">← <span data-i18n="backStories">Back to stories</span></button>
+      <article class="story-detail" id="storyDetailContent"></article>
+    </section>
+
+    <section class="page" id="community">
+      <div class="page-heading"><p class="eyebrow" data-i18n="communityEyebrow">COMMUNITY</p><h1 data-i18n="communityHeading">Good conversations <em>start with respect.</em></h1><p data-i18n="communityIntro">This starter preview does not send messages to other people. Live chat will be connected in a later phase.</p></div>
+      <div class="community-layout">
+        <aside class="room-list">
+          <h3 data-i18n="interestRooms">Interest rooms</h3>
+          <div id="roomButtons"></div>
+          <div class="safety-note"><b data-i18n="safetyTitle">Community safety</b><p data-i18n="safetyText">Be respectful. Never share another member's personal information. Block and report unwanted contact.</p></div>
+        </aside>
+        <div class="chat-panel">
+          <div class="chat-head"><div><p class="eyebrow" data-i18n="groupRoom">GROUP ROOM</p><h3 id="roomTitle">The Lounge</h3></div><span class="online-dot" data-i18n="previewLabel">Demo preview</span></div>
+          <div class="messages" id="messages"></div>
+          <form class="chat-compose" id="chatForm"><input id="chatInput" data-i18n-placeholder="chatPlaceholder" placeholder="Write a sample message…" autocomplete="off"><button class="primary" data-i18n="send">Send</button></form>
+          <p class="preview-footnote" data-i18n="chatDisclaimer">Preview only — messages stay in this browser session and are not delivered.</p>
+        </div>
+      </div>
+      <section class="direct-chat-note"><div><p class="eyebrow" data-i18n="privateMessaging">PRIVATE MESSAGING</p><h2 data-i18n="oneToOne">One-to-one chats, thoughtfully designed.</h2><p data-i18n="privateText">Private messaging will be enabled after secure accounts, moderation tools and database permissions are configured.</p></div><span class="lock-icon">⌑</span></section>
+    </section>
+
+    <section class="page" id="admin">
+      <div class="page-heading"><p class="eyebrow" data-i18n="adminEyebrow">SITE MANAGEMENT</p><h1 data-i18n="adminHeading">Administrator <em>workspace.</em></h1><p data-i18n="adminIntro">Local prototype only. Stories created here are saved in this browser, not on a live website.</p></div>
+      <div class="admin-warning"><b data-i18n="prototypeWarning">Prototype security notice</b><span data-i18n="prototypeText">This page is not protected by real administrator authentication. Do not publish it as-is or store private information here. Server-side access controls will be added before launch.</span></div>
+      <form id="storyForm" class="admin-form">
+        <h2 data-i18n="addStory">Add a story</h2>
+        <div class="form-grid">
+          <label><span data-i18n="titleEnglish">Title (English)</span><input id="titleEn" required maxlength="90"></label>
+          <label><span data-i18n="titleHindi">शीर्षक (हिंदी)</span><input id="titleHi" maxlength="90"></label>
+          <label><span data-i18n="category">Category</span><select id="newCategory"></select></label>
+          <label><span data-i18n="readingTime">Reading time</span><input id="readingTime" value="5 min" maxlength="30"></label>
+        </div>
+        <label><span data-i18n="summaryEnglish">Summary (English)</span><textarea id="summaryEn" rows="2" required maxlength="240"></textarea></label>
+        <label><span data-i18n="summaryHindi">सारांश (हिंदी)</span><textarea id="summaryHi" rows="2" maxlength="240"></textarea></label>
+        <label><span data-i18n="storyEnglish">Story (English)</span><textarea id="bodyEn" rows="5" required></textarea></label>
+        <label><span data-i18n="storyHindi">कहानी (हिंदी)</span><textarea id="bodyHi" rows="5"></textarea></label>
+        <button class="primary" type="submit" data-i18n="saveStory">Save story in this browser</button>
+        <p class="form-feedback" id="adminFeedback" role="status"></p>
+      </form>
+      <div class="admin-list"><h2 data-i18n="savedStories">Saved stories</h2><div id="adminStoryList"></div></div>
+    </section>
+
+    <section class="page" id="about">
+      <div class="page-heading"><p class="eyebrow" data-i18n="aboutEyebrow">OUR INTENTION</p><h1 data-i18n="aboutHeading">A space for <em>stories and belonging.</em></h1><p data-i18n="aboutIntro">Love & Beyond is a concept for an inclusive, adults-only fiction library and moderated community.</p></div>
+      <div class="about-grid">
+        <article><span>♡</span><h2 data-i18n="aboutRespectTitle">Respect first</h2><p data-i18n="aboutRespect">Different identities, experiences and perspectives should be treated with dignity.</p></article>
+        <article><span>◈</span><h2 data-i18n="aboutConsentTitle">Consent matters</h2><p data-i18n="aboutConsent">Community participation and any adult-themed discussion must be voluntary and bounded by clear consent.</p></article>
+        <article><span>⌑</span><h2 data-i18n="aboutPrivacyTitle">Privacy by design</h2><p data-i18n="aboutPrivacy">The full platform should minimise personal data and offer controls for blocking, reporting and account removal.</p></article>
+      </div>
+      <p class="legal-note" data-i18n="legalNote">Before public launch, confirm applicable Indian laws, age-assurance requirements, privacy obligations and the hosting provider's content rules. This prototype is not legal advice.</p>
+    </section>
+  </main>
+
+  <footer><div class="footer-brand">Love <em>&</em> Beyond</div><p data-i18n="footerText">Stories, identity and connection — with respect at the centre.</p><small>© <span id="year"></span> Love & Beyond · <span data-i18n="footerAdults">18+ concept</span></small></footer>
+  <script src="app.js"></script>
+</body>
+</html>
